@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Investment Committee Debate &amp; Verdict Screen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#1d2027",
+                        "inverse-surface": "#e1e2ec",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "tertiary": "#ffb786",
+                        "on-error-container": "#ffdad6",
+                        "outline-variant": "#424754",
+                        "inverse-primary": "#005ac2",
+                        "primary": "#adc6ff",
+                        "on-surface": "#e1e2ec",
+                        "secondary-fixed-dim": "#b9c8de",
+                        "surface": "#10131a",
+                        "on-secondary-fixed": "#0d1c2d",
+                        "secondary": "#b9c8de",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#c2c6d6",
+                        "on-tertiary-container": "#461f00",
+                        "secondary-fixed": "#d4e4fa",
+                        "surface-container-highest": "#32353c",
+                        "on-background": "#e1e2ec",
+                        "on-tertiary-fixed": "#311400",
+                        "on-primary-fixed-variant": "#004395",
+                        "primary-fixed": "#d8e2ff",
+                        "on-primary": "#002e6a",
+                        "on-secondary": "#233143",
+                        "on-error": "#690005",
+                        "secondary-container": "#39485a",
+                        "primary-container": "#4d8eff",
+                        "surface-container-low": "#191b23",
+                        "surface-variant": "#32353c",
+                        "tertiary-container": "#df7412",
+                        "on-primary-container": "#00285d",
+                        "on-secondary-container": "#a7b6cc",
+                        "surface-bright": "#363941",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "outline": "#8c909f",
+                        "background": "#10131a",
+                        "surface-container-high": "#272a31",
+                        "on-secondary-fixed-variant": "#39485a",
+                        "surface-dim": "#10131a",
+                        "primary-fixed-dim": "#adc6ff",
+                        "inverse-on-surface": "#2e3038",
+                        "error": "#ffb4ab",
+                        "surface-container-lowest": "#0b0e15",
+                        "surface-tint": "#adc6ff",
+                        "on-tertiary": "#502400",
+                        "on-primary-fixed": "#001a42",
+                        "tertiary-fixed": "#ffdcc6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-padding": "1.5rem",
+                        "stack-gap-sm": "4px",
+                        "gutter": "12px",
+                        "cell-padding-v": "8px",
+                        "unit": "4px",
+                        "cell-padding-h": "12px",
+                        "stack-gap-md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "body-md": ["Geist"],
+                        "data-tabular": ["JetBrains Mono"],
+                        "headline-sm": ["Geist"],
+                        "body-sm": ["Geist"],
+                        "label-caps": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "display-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "data-tabular": ["13px", { "lineHeight": "1", "fontWeight": "400" }],
+                        "headline-sm": ["16px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "body-sm": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-caps": ["11px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #050816; /* Base Layer */
+            color: #e1e2ec;
+        }
+        .pane-layer {
+            background-color: #0B1220; /* Pane Layer */
+            border: 1px solid #1F2937;
+        }
+        .ai-focus {
+            box-shadow: inset 0 0 0 2px rgba(173, 198, 255, 0.2); /* Primary Accent at 20% */
+        }
+        .pulse-pip {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        .progress-bar-indeterminate {
+            overflow: hidden;
+            position: relative;
+        }
+        .progress-bar-indeterminate::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 30%;
+            background-color: #adc6ff;
+            animation: indeterminate 1.5s infinite linear;
+        }
+        @keyframes indeterminate {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(333%); }
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md antialiased overflow-hidden h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-gutter h-12 bg-surface border-b border-outline-variant dark:border-outline-variant transition-colors duration-150">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary">AlphaMind AI</span>
+</div>
+<div class="hidden md:flex items-center space-x-6 h-full">
+<a class="h-full flex items-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest dark:hover:bg-surface-container-highest px-4 transition-colors duration-150" href="#">Portfolio</a>
+<a class="h-full flex items-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest dark:hover:bg-surface-container-highest px-4 transition-colors duration-150" href="#">Watchlist</a>
+<a class="h-full flex items-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest dark:hover:bg-surface-container-highest px-4 transition-colors duration-150" href="#">Market</a>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors duration-150" style="font-variation-settings: 'FILL' 0;">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors duration-150" style="font-variation-settings: 'FILL' 0;">settings</span>
+<img alt="Analyst Profile" class="w-8 h-8 rounded-full border border-outline-variant" data-alt="A small circular profile avatar of a financial analyst wearing a dark tailored suit, set against a dark gray background. Lighting is professional and focused. High resolution, hyper-realistic, conveying institutional authority and precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_esWUDLKZ154YUEjbZrRypiRnNo8mh21ywbuKjrPAFG07Oa-0kXSMj2KYBQSdlRClunYjc4nKCFApV2FYXEAr92KqFVhHMMp8r4UAiMM90eZvxdmPIwEb2a26Z0HV2IlqYGA7mqMYkqtovwqCbBQy_z62tV8FJBBUbFzhI_qNl0h-TtfXb6i9ccpDGBYlp2e0vyrQvgdkzRz79SQ2AuBm-EQX89nk87Eq9vzQu_oVay3sQdRByDLn9R-0NxSIF9-EHgdvSZDLTIyM"/>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-12 bottom-0 z-40 flex flex-col py-4 bg-surface-container dark:bg-surface-container h-full w-16 hover:w-64 transition-all duration-300 border-r border-outline-variant dark:border-outline-variant ease-in-out group overflow-hidden">
+<div class="flex flex-col gap-unit w-full">
+<a class="flex items-center h-12 px-4 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-colors duration-200 w-full whitespace-nowrap" href="#">
+<span class="material-symbols-outlined w-8 shrink-0">dashboard</span>
+<span class="font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-opacity duration-200">Dashboard</span>
+</a>
+<a class="flex items-center h-12 px-4 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-colors duration-200 w-full whitespace-nowrap" href="#">
+<span class="material-symbols-outlined w-8 shrink-0">terminal</span>
+<span class="font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-opacity duration-200">Terminal</span>
+</a>
+<a class="flex items-center h-12 px-4 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-colors duration-200 w-full whitespace-nowrap" href="#">
+<span class="material-symbols-outlined w-8 shrink-0">insights</span>
+<span class="font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-opacity duration-200">Portfolio</span>
+</a>
+<a class="flex items-center h-12 px-4 bg-primary-container text-on-primary-container border-l-2 border-primary w-full whitespace-nowrap" href="#">
+<span class="material-symbols-outlined w-8 shrink-0">business</span>
+<span class="font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-opacity duration-200">Companies</span>
+</a>
+<a class="flex items-center h-12 px-4 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-colors duration-200 w-full whitespace-nowrap" href="#">
+<span class="material-symbols-outlined w-8 shrink-0">memory</span>
+<span class="font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-opacity duration-200">Agents</span>
+</a>
+<a class="flex items-center h-12 px-4 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-colors duration-200 w-full whitespace-nowrap" href="#">
+<span class="material-symbols-outlined w-8 shrink-0">security</span>
+<span class="font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-opacity duration-200">Risk</span>
+</a>
+<a class="flex items-center h-12 px-4 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-colors duration-200 w-full whitespace-nowrap" href="#">
+<span class="material-symbols-outlined w-8 shrink-0">description</span>
+<span class="font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-opacity duration-200">Reports</span>
+</a>
+</div>
+<div class="mt-auto flex flex-col gap-unit w-full">
+<a class="flex items-center h-12 px-4 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-colors duration-200 w-full whitespace-nowrap" href="#">
+<span class="material-symbols-outlined w-8 shrink-0">help</span>
+<span class="font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-opacity duration-200">Support</span>
+</a>
+<a class="flex items-center h-12 px-4 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-colors duration-200 w-full whitespace-nowrap" href="#">
+<span class="material-symbols-outlined w-8 shrink-0">person</span>
+<span class="font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-opacity duration-200">Account</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-16 mt-12 flex-1 p-gutter overflow-y-auto flex flex-col gap-gutter">
+<!-- Header Section -->
+<header class="flex justify-between items-end pb-2 border-b border-outline-variant">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2 h-2 rounded-full bg-primary pulse-pip"></span>
+<span class="font-data-tabular text-data-tabular text-primary">COMMITTEE SESSION 409-B // ACTIVE</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface">NVDA :: Deep Reasoning Debate</h1>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container-highest border border-outline-variant rounded font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-bright transition-colors">Export Log</button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded font-label-caps text-label-caps hover:bg-primary-container transition-colors">Force Conclusion</button>
+</div>
+</header>
+<!-- Multi-Column Workstation Layout -->
+<div class="grid grid-cols-12 gap-gutter flex-1 min-h-0">
+<!-- Left Column: Bull vs Bear -->
+<div class="col-span-8 flex flex-col gap-gutter">
+<!-- Debate Panels -->
+<div class="grid grid-cols-2 gap-gutter flex-1">
+<!-- Bull Case -->
+<section class="pane-layer rounded flex flex-col overflow-hidden relative group hover:bg-surface-container-highest transition-colors">
+<div class="h-1 w-full bg-green-500/20"></div>
+<div class="p-4 flex flex-col h-full">
+<div class="flex items-center gap-2 mb-4 border-b border-outline-variant pb-2">
+<span class="material-symbols-outlined text-green-400">trending_up</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Bull Case</h2>
+<span class="ml-auto font-data-tabular text-data-tabular text-on-surface-variant bg-surface-container px-2 py-1 rounded">Agent: Alpha-Growth</span>
+</div>
+<ul class="flex flex-col gap-4 font-body-sm text-body-sm text-on-surface-variant overflow-y-auto pr-2">
+<li class="flex gap-3">
+<span class="font-data-tabular text-primary">01</span>
+<div>
+<strong class="text-on-surface block font-headline-sm text-[14px]">Datacenter Revenue Acceleration</strong>
+                                        H100 demand outstripping supply by 3:1. Hyperscaler capex guidance indicates sustained spending through FY26.
+                                    </div>
+</li>
+<li class="flex gap-3">
+<span class="font-data-tabular text-primary">02</span>
+<div>
+<strong class="text-on-surface block font-headline-sm text-[14px]">Gross Margin Expansion</strong>
+                                        Software attach rates (AI Enterprise) driving gross margins towards 80% long-term target.
+                                    </div>
+</li>
+<li class="flex gap-3">
+<span class="font-data-tabular text-primary">03</span>
+<div>
+<strong class="text-on-surface block font-headline-sm text-[14px]">CUDA Moat</strong>
+                                        Developer ecosystem lock-in remains impenetrable for current gen of competitive silicon (AMD MI300, TPUv5).
+                                    </div>
+</li>
+</ul>
+</div>
+</section>
+<!-- Bear Case -->
+<section class="pane-layer rounded flex flex-col overflow-hidden relative group hover:bg-surface-container-highest transition-colors">
+<div class="h-1 w-full bg-red-500/20"></div>
+<div class="p-4 flex flex-col h-full">
+<div class="flex items-center gap-2 mb-4 border-b border-outline-variant pb-2">
+<span class="material-symbols-outlined text-red-400">trending_down</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Bear Case</h2>
+<span class="ml-auto font-data-tabular text-data-tabular text-on-surface-variant bg-surface-container px-2 py-1 rounded">Agent: Risk-Hedge</span>
+</div>
+<ul class="flex flex-col gap-4 font-body-sm text-body-sm text-on-surface-variant overflow-y-auto pr-2">
+<li class="flex gap-3">
+<span class="font-data-tabular text-error">01</span>
+<div>
+<strong class="text-on-surface block font-headline-sm text-[14px]">Valuation Pull-Forward</strong>
+                                        P/S multiples assuming perfect execution. Any slight miss in forward guidance risks significant multiple compression.
+                                    </div>
+</li>
+<li class="flex gap-3">
+<span class="font-data-tabular text-error">02</span>
+<div>
+<strong class="text-on-surface block font-headline-sm text-[14px]">Geopolitical Export Restrictions</strong>
+                                        Expanding US sanctions on high-end chips to China and Middle East threatens ~20% of TAM.
+                                    </div>
+</li>
+<li class="flex gap-3">
+<span class="font-data-tabular text-error">03</span>
+<div>
+<strong class="text-on-surface block font-headline-sm text-[14px]">Custom Silicon Threat</strong>
+                                        Hyperscalers (AWS Trainium, Google TPU, MSFT Maia) aggressively developing internal silicon to reduce dependency.
+                                    </div>
+</li>
+</ul>
+</div>
+</section>
+</div>
+<!-- Red Team Critique -->
+<section class="pane-layer rounded p-4 h-48 flex flex-col relative ai-focus">
+<div class="progress-bar-indeterminate absolute top-0 left-0 right-0 h-[1px]"></div>
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-tertiary-container">gavel</span>
+<h2 class="font-label-caps text-label-caps text-on-surface">Red Team Synthesis (In Progress)</h2>
+<span class="ml-auto flex items-center gap-1 font-data-tabular text-[10px] text-tertiary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container pulse-pip"></span> Processing
+                        </span>
+</div>
+<div class="bg-surface-container-highest p-3 rounded flex-1 font-data-tabular text-data-tabular text-on-surface-variant border border-outline-variant overflow-y-auto">
+                        &gt; Analysing Bull Point 03 vs Bear Point 03...<br/>
+                        &gt; Critique: Bull case underestimates pace of internal silicon adoption by top 4 hyperscalers. <br/>
+                        &gt; Evidence: AWS capital expenditure breakdown Q3 indicates 15% shift towards Trainium instances.<br/>
+                        &gt; Conclusion pending... Need margin impact simulation.
+                    </div>
+</section>
+</div>
+<!-- Right Column: Verdict & Self-Critique -->
+<div class="col-span-4 flex flex-col gap-gutter">
+<!-- Final Verdict Card -->
+<section class="pane-layer rounded border-green-900/50 flex flex-col h-2/3 shadow-[inset_0_0_20px_rgba(0,255,0,0.05)]">
+<div class="p-4 border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Committee Verdict</h2>
+<span class="font-label-caps text-label-caps text-green-400 bg-green-900/20 px-2 py-0.5 rounded border border-green-800">INVEST</span>
+</div>
+<div class="p-4 flex-1 flex flex-col gap-4 overflow-y-auto">
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-1">Conviction Score</span>
+<div class="flex items-center gap-2">
+<div class="h-2 flex-1 bg-surface-container-highest rounded overflow-hidden">
+<div class="h-full bg-primary w-[82%]"></div>
+</div>
+<span class="font-data-tabular text-data-tabular text-primary">82%</span>
+</div>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+<strong class="text-on-surface font-headline-sm text-[13px] block mb-1">Rationale:</strong>
+                            Despite valid valuation and geopolitical concerns raised by the Bear agent, the fundamental momentum in datacenter build-outs provides a mathematical floor to near-term earnings. The Red Team critique regarding custom silicon is acknowledged, but timeline analysis suggests meaningful margin impact is 24-36 months out. Maintaining overweight position.
+                        </div>
+<!-- Reasoning Timeline -->
+<div class="mt-auto border-t border-outline-variant pt-4 relative">
+<div class="absolute left-2.5 top-8 bottom-0 w-px bg-outline-variant"></div>
+<div class="flex gap-4 mb-3 relative z-10">
+<div class="w-5 h-5 rounded-full bg-surface-container border border-primary flex items-center justify-center shrink-0 mt-0.5">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+</div>
+<div>
+<div class="font-label-caps text-[10px] text-primary mb-0.5">EVIDENCE 01</div>
+<div class="font-body-sm text-[12px] text-on-surface">Supply Chain Channel Checks</div>
+</div>
+</div>
+<div class="flex gap-4 relative z-10">
+<div class="w-5 h-5 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center shrink-0 mt-0.5">
+<div class="w-2 h-2 rounded-full bg-on-surface-variant"></div>
+</div>
+<div>
+<div class="font-label-caps text-[10px] text-on-surface-variant mb-0.5">EVIDENCE 02</div>
+<div class="font-body-sm text-[12px] text-on-surface-variant">Hyperscaler Capex Review</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Self-Critique Engine -->
+<section class="pane-layer rounded flex-1 p-4 flex flex-col">
+<h2 class="font-label-caps text-label-caps text-on-surface mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-tertiary">warning</span>
+                        Confidence Limitations
+                    </h2>
+<ul class="flex flex-col gap-2 font-data-tabular text-[11px] text-on-surface-variant">
+<li class="flex justify-between items-center border-b border-surface-container-highest pb-1">
+<span>Missing Data: B100 Yield Rates</span>
+<span class="text-tertiary">High Impact</span>
+</li>
+<li class="flex justify-between items-center border-b border-surface-container-highest pb-1">
+<span>Assumed: China Sanction Stasis</span>
+<span class="text-error">Med Impact</span>
+</li>
+</ul>
+</section>
+</div>
+</div>
+</main>
+<script src="../frontend/integration.js"></script>
+</body></html>

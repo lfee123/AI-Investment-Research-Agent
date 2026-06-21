@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AlphaMind AI - NVDA Research Terminal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container": "#1d2027",
+                      "inverse-surface": "#e1e2ec",
+                      "on-tertiary-fixed-variant": "#723600",
+                      "tertiary": "#ffb786",
+                      "on-error-container": "#ffdad6",
+                      "outline-variant": "#424754",
+                      "inverse-primary": "#005ac2",
+                      "primary": "#adc6ff",
+                      "on-surface": "#e1e2ec",
+                      "secondary-fixed-dim": "#b9c8de",
+                      "surface": "#10131a",
+                      "on-secondary-fixed": "#0d1c2d",
+                      "secondary": "#b9c8de",
+                      "error-container": "#93000a",
+                      "on-surface-variant": "#c2c6d6",
+                      "on-tertiary-container": "#461f00",
+                      "secondary-fixed": "#d4e4fa",
+                      "surface-container-highest": "#32353c",
+                      "on-background": "#e1e2ec",
+                      "on-tertiary-fixed": "#311400",
+                      "on-primary-fixed-variant": "#004395",
+                      "primary-fixed": "#d8e2ff",
+                      "on-primary": "#002e6a",
+                      "on-secondary": "#233143",
+                      "on-error": "#690005",
+                      "secondary-container": "#39485a",
+                      "primary-container": "#4d8eff",
+                      "surface-container-low": "#191b23",
+                      "surface-variant": "#32353c",
+                      "tertiary-container": "#df7412",
+                      "on-primary-container": "#00285d",
+                      "on-secondary-container": "#a7b6cc",
+                      "surface-bright": "#363941",
+                      "tertiary-fixed-dim": "#ffb786",
+                      "outline": "#8c909f",
+                      "background": "#10131a",
+                      "surface-container-high": "#272a31",
+                      "on-secondary-fixed-variant": "#39485a",
+                      "surface-dim": "#10131a",
+                      "primary-fixed-dim": "#adc6ff",
+                      "inverse-on-surface": "#2e3038",
+                      "error": "#ffb4ab",
+                      "surface-container-lowest": "#0b0e15",
+                      "surface-tint": "#adc6ff",
+                      "on-tertiary": "#502400",
+                      "on-primary-fixed": "#001a42",
+                      "tertiary-fixed": "#ffdcc6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "container-padding": "1.5rem",
+                      "stack-gap-sm": "4px",
+                      "gutter": "12px",
+                      "cell-padding-v": "8px",
+                      "unit": "4px",
+                      "cell-padding-h": "12px",
+                      "stack-gap-md": "16px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Geist"
+                      ],
+                      "display-lg": [
+                              "Geist"
+                      ],
+                      "body-md": [
+                              "Geist"
+                      ],
+                      "data-tabular": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-sm": [
+                              "Geist"
+                      ],
+                      "body-sm": [
+                              "Geist"
+                      ],
+                      "label-caps": [
+                              "JetBrains Mono"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "data-tabular": [
+                              "13px",
+                              {
+                                      "lineHeight": "1",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-sm": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "13px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-caps": [
+                              "11px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for terminal panels */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #10131a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #32353c; 
+            border-radius: 2px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #424754; 
+        }
+
+        /* Radar Chart minimal styling */
+        .radar-polygon {
+            fill: rgba(173, 198, 255, 0.1);
+            stroke: #adc6ff;
+            stroke-width: 1.5;
+        }
+        .radar-grid {
+            fill: none;
+            stroke: #1f2937;
+            stroke-width: 1;
+        }
+        .radar-axis {
+            stroke: #1f2937;
+            stroke-width: 1;
+        }
+
+        /* Micro-animations */
+        @keyframes pulse-pip {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(173, 198, 255, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 4px rgba(173, 198, 255, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(173, 198, 255, 0); }
+        }
+        .animate-pip {
+            animation: pulse-pip 2s infinite;
+        }
+        @keyframes scroll-up {
+            0% { transform: translateY(100%); opacity: 0; }
+            10% { transform: translateY(0); opacity: 1; }
+            90% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-100%); opacity: 0; }
+        }
+        .log-entry {
+            animation: scroll-up 8s infinite linear;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen overflow-hidden flex flex-col">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-gutter h-12 bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-6 h-full">
+<span class="font-headline-md text-headline-md font-bold text-primary">AlphaMind AI</span>
+<nav class="hidden md:flex h-full items-center gap-6">
+<a class="h-full flex items-center text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-150 px-2" href="#">Portfolio</a>
+<a class="h-full flex items-center text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-150 px-2" href="#">Watchlist</a>
+<a class="h-full flex items-center text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-150 px-2" href="#">Market</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">settings</span></button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden">
+<img alt="Analyst Profile" class="w-full h-full object-cover" data-alt="A highly detailed professional headshot of a financial analyst in a modern, dark-themed office setting. Soft, cool lighting highlights their features, emphasizing a high-trust, intellectual, and serious mood. The overall aesthetic aligns with a premium, terminal-inspired workstation environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGYfn3ja9_ivXvHfjlTVTj0Z2I9D3RAr03BbH-0LZKE9zJ3ZxU99gXO-cgekzjUPclpJf243IN5l9GrGvKRwHTxOMidLVivgytOtRaJJoWD1LzK2POyUsyvmFQnzIFmA8JnQmMPXEt8Ej39MRSNQnTdt-ziqjPgov0AP2IgASlJLXFlkpfAdwh3G5UtTNBOAIyQXpb722WPMNmhvlAMCf9aDzu527XKhWq0nFvXmD-QfZfoGIsf02ZnLAk5FFw3lSXO6sJsV9AXy7f"/>
+</div>
+</div>
+</header>
+<div class="flex flex-1 pt-12 h-screen">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-12 bottom-0 z-40 flex flex-col py-4 bg-surface-container border-r border-outline-variant h-full w-16 hover:w-64 transition-all duration-300 group overflow-hidden">
+<div class="flex flex-col gap-2 px-2 flex-1">
+<!-- Navigation Items mapped from JSON -->
+<a class="flex items-center gap-4 p-2 rounded text-on-surface-variant hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined shrink-0">dashboard</span>
+<span class="font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 p-2 rounded bg-primary-container text-on-primary-container border-l-2 border-primary transition-colors" href="#">
+<span class="material-symbols-outlined shrink-0">terminal</span>
+<span class="font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Terminal</span>
+</a>
+<a class="flex items-center gap-4 p-2 rounded text-on-surface-variant hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined shrink-0">insights</span>
+<span class="font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Portfolio</span>
+</a>
+<a class="flex items-center gap-4 p-2 rounded text-on-surface-variant hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined shrink-0">business</span>
+<span class="font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Companies</span>
+</a>
+<a class="flex items-center gap-4 p-2 rounded text-on-surface-variant hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined shrink-0">memory</span>
+<span class="font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Agents</span>
+</a>
+<a class="flex items-center gap-4 p-2 rounded text-on-surface-variant hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined shrink-0">security</span>
+<span class="font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Risk</span>
+</a>
+<a class="flex items-center gap-4 p-2 rounded text-on-surface-variant hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined shrink-0">description</span>
+<span class="font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Reports</span>
+</a>
+</div>
+<div class="mt-auto flex flex-col gap-2 px-2">
+<a class="flex items-center gap-4 p-2 rounded text-on-surface-variant hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined shrink-0">help</span>
+<span class="font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Support</span>
+</a>
+<a class="flex items-center gap-4 p-2 rounded text-on-surface-variant hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined shrink-0">person</span>
+<span class="font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Account</span>
+</a>
+</div>
+</nav>
+<!-- Main Workstation Area (3 Columns) -->
+<main class="ml-16 flex-1 flex h-full overflow-hidden p-gutter gap-gutter bg-surface-dim">
+<!-- CENTER COLUMN (Main Analysis) -->
+<div class="flex-1 flex flex-col gap-gutter min-w-[600px] overflow-y-auto pr-2 pb-4">
+<!-- Company Header Pane -->
+<div class="bg-[#0B1220] border border-[#1F2937] rounded-lg p-container-padding flex flex-col gap-stack-gap-md shadow-none hover:bg-[#1A2332] transition-colors relative">
+<div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-primary to-transparent opacity-30"></div>
+<div class="flex justify-between items-start">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface flex items-center gap-2">NVIDIA <span class="text-primary font-data-tabular">$NVDA</span></h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-1">Semi-conductors | Tech</p>
+</div>
+<div class="text-right">
+<div class="font-data-tabular text-[24px] text-on-surface leading-none">$2.2T</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant mt-1">Market Cap</div>
+</div>
+</div>
+<div class="flex gap-4 border-t border-[#1F2937] pt-3">
+<div>
+<div class="font-data-tabular text-body-md text-[#4ade80]">+265%</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant">Rev Growth</div>
+</div>
+<div class="w-[1px] bg-[#1F2937] h-full"></div>
+<div>
+<div class="font-data-tabular text-body-md text-on-surface">76.4%</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant">Gross Margin</div>
+</div>
+</div>
+</div>
+<!-- Investment Verdict Card -->
+<div class="bg-[#0B1220] border-2 border-[#166534] rounded-lg p-container-padding shadow-[0_0_15px_rgba(22,101,52,0.2)] flex flex-col items-center justify-center py-8">
+<div class="font-display-lg text-[48px] font-bold text-[#4ade80] tracking-widest leading-none mb-4">INVEST</div>
+<div class="flex gap-8 w-full justify-center">
+<div class="text-center">
+<div class="font-data-tabular text-headline-md text-on-surface">94%</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant">AI Confidence</div>
+</div>
+<div class="w-[1px] bg-[#1F2937] h-8 self-center"></div>
+<div class="text-center">
+<div class="font-data-tabular text-headline-md text-on-surface">18%</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant">Margin of Safety</div>
+</div>
+</div>
+</div>
+<!-- Layout Split: Score Engine & Evidence -->
+<div class="grid grid-cols-2 gap-gutter h-[350px]">
+<!-- Investment Score Engine (Radar) -->
+<div class="bg-[#0B1220] border border-[#1F2937] rounded-lg p-container-padding flex flex-col h-full">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-4 uppercase tracking-wider border-b border-[#1F2937] pb-2">Score Engine</h3>
+<div class="flex-1 relative flex items-center justify-center">
+<!-- Placeholder for minimal SVG radar chart -->
+<svg class="w-full h-full max-h-[250px]" viewbox="0 0 100 100">
+<!-- Grid -->
+<polygon class="radar-grid" points="50,10 90,30 90,70 50,90 10,70 10,30"></polygon>
+<polygon class="radar-grid" points="50,30 70,40 70,60 50,70 30,60 30,40"></polygon>
+<!-- Axes -->
+<line class="radar-axis" x1="50" x2="50" y1="50" y2="10"></line>
+<line class="radar-axis" x1="50" x2="90" y1="50" y2="30"></line>
+<line class="radar-axis" x1="50" x2="90" y1="50" y2="70"></line>
+<line class="radar-axis" x1="50" x2="50" y1="50" y2="90"></line>
+<line class="radar-axis" x1="50" x2="10" y1="50" y2="70"></line>
+<line class="radar-axis" x1="50" x2="10" y1="50" y2="30"></line>
+<!-- Data Polygon -->
+<polygon class="radar-polygon" points="50,15 85,35 80,65 50,75 25,60 20,40"></polygon>
+<!-- Labels (simplified for space) -->
+<text fill="#8c909f" font-family="JetBrains Mono" font-size="4" text-anchor="middle" x="50" y="5">Moat</text>
+<text fill="#8c909f" font-family="JetBrains Mono" font-size="4" text-anchor="start" x="95" y="30">Growth</text>
+<text fill="#8c909f" font-family="JetBrains Mono" font-size="4" text-anchor="start" x="95" y="75">Financials</text>
+<text fill="#8c909f" font-family="JetBrains Mono" font-size="4" text-anchor="middle" x="50" y="98">Valuation</text>
+<text fill="#8c909f" font-family="JetBrains Mono" font-size="4" text-anchor="end" x="5" y="75">Risk</text>
+<text fill="#8c909f" font-family="JetBrains Mono" font-size="4" text-anchor="end" x="5" y="30">Sentiment</text>
+</svg>
+</div>
+</div>
+<!-- Research Evidence Center -->
+<div class="bg-[#0B1220] border border-[#1F2937] rounded-lg p-container-padding flex flex-col h-full overflow-hidden">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-4 uppercase tracking-wider border-b border-[#1F2937] pb-2">Evidence Center</h3>
+<div class="flex flex-col gap-2 overflow-y-auto pr-2 flex-1">
+<div class="flex items-center justify-between py-2 border-b border-[#1F2937] hover:bg-[#1A2332] px-2 -mx-2 transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[16px] text-outline-variant">description</span>
+<div>
+<div class="font-body-sm text-on-surface">SEC 10-K Filing</div>
+<div class="font-data-tabular text-[10px] text-on-surface-variant">FY2024</div>
+</div>
+</div>
+<div class="bg-[#1A2332] px-2 py-1 rounded font-data-tabular text-[10px] text-[#4ade80] border border-[#4ade80]/30">99% RELIABLE</div>
+</div>
+<div class="flex items-center justify-between py-2 border-b border-[#1F2937] hover:bg-[#1A2332] px-2 -mx-2 transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[16px] text-outline-variant">record_voice_over</span>
+<div>
+<div class="font-body-sm text-on-surface">Q4 Earnings Call Transcript</div>
+<div class="font-data-tabular text-[10px] text-on-surface-variant">Feb 21, 2024</div>
+</div>
+</div>
+<div class="bg-[#1A2332] px-2 py-1 rounded font-data-tabular text-[10px] text-[#4ade80] border border-[#4ade80]/30">95% RELIABLE</div>
+</div>
+<div class="flex items-center justify-between py-2 border-b border-[#1F2937] hover:bg-[#1A2332] px-2 -mx-2 transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[16px] text-outline-variant">public</span>
+<div>
+<div class="font-body-sm text-on-surface">Supply Chain Data (Taiwan)</div>
+<div class="font-data-tabular text-[10px] text-on-surface-variant">Live Feed</div>
+</div>
+</div>
+<div class="bg-[#1A2332] px-2 py-1 rounded font-data-tabular text-[10px] text-tertiary border border-tertiary/30">82% RELIABLE</div>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Agent Command Center -->
+<div class="bg-[#0B1220] border border-[#1F2937] rounded-lg p-container-padding flex flex-col shadow-[inset_0_0_20px_rgba(173,198,255,0.05)] ring-1 ring-primary/20">
+<div class="flex justify-between items-center mb-4 border-b border-[#1F2937] pb-2">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-pip"></span> Agent Command Center
+                        </h3>
+<div class="h-[2px] w-24 bg-surface-container overflow-hidden">
+<div class="h-full bg-primary w-1/2 animate-[scroll-up_1s_infinite_linear] origin-left"></div>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-5 gap-stack-gap-md">
+<!-- Agent Card 1 -->
+<div class="bg-surface-container border border-outline-variant p-2 rounded flex flex-col gap-2 hover:bg-[#1A2332] transition-colors relative">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-[10px] text-primary">Valuation Agent</span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#4ade80]"></span>
+</div>
+<div class="font-body-sm text-[11px] text-on-surface-variant line-clamp-2">DCF model indicates 18% upside based on revised data center TAM.</div>
+</div>
+<!-- Agent Card 2 -->
+<div class="bg-surface-container border border-primary/40 p-2 rounded flex flex-col gap-2 hover:bg-[#1A2332] transition-colors shadow-[inset_0_0_10px_rgba(173,198,255,0.1)]">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-[10px] text-primary">Research Agent</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pip"></span>
+</div>
+<div class="font-body-sm text-[11px] text-on-surface-variant line-clamp-2">Parsing latest competitor (AMD) MI300X benchmarks...</div>
+</div>
+<!-- Agent Card 3 -->
+<div class="bg-surface-container border border-outline-variant p-2 rounded flex flex-col gap-2 hover:bg-[#1A2332] transition-colors">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-[10px] text-primary">Sentiment Agent</span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#4ade80]"></span>
+</div>
+<div class="font-body-sm text-[11px] text-on-surface-variant line-clamp-2">Institutional sentiment strongly bullish; options skew positive.</div>
+</div>
+<!-- Agent Card 4 -->
+<div class="bg-surface-container border border-outline-variant p-2 rounded flex flex-col gap-2 hover:bg-[#1A2332] transition-colors">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-[10px] text-primary">Macro Agent</span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#4ade80]"></span>
+</div>
+<div class="font-body-sm text-[11px] text-on-surface-variant line-clamp-2">Rate environment neutral to positive for hyper-growth tech.</div>
+</div>
+<!-- Agent Card 5 -->
+<div class="bg-surface-container border border-outline-variant p-2 rounded flex flex-col gap-2 hover:bg-[#1A2332] transition-colors">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-[10px] text-primary">Supply Chain</span>
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+</div>
+<div class="font-body-sm text-[11px] text-on-surface-variant line-clamp-2">TSMC CoWoS capacity remains a minor bottleneck for Q3.</div>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN (Intelligence Workflow & Stream) -->
+<div class="w-[320px] flex flex-col gap-gutter border-l border-[#1F2937] pl-gutter shrink-0 h-full pb-4">
+<!-- Reasoning Timeline -->
+<div class="bg-[#0B1220] border border-[#1F2937] rounded-lg p-container-padding flex-1 flex flex-col overflow-hidden">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-4 uppercase tracking-wider border-b border-[#1F2937] pb-2">Reasoning Protocol</h3>
+<div class="relative flex-1 overflow-y-auto pr-2">
+<div class="absolute left-3 top-2 bottom-2 w-[1px] bg-[#1F2937]"></div>
+<div class="flex gap-4 mb-6 relative">
+<div class="w-6 h-6 rounded-full bg-[#1A2332] border border-[#1F2937] flex items-center justify-center font-data-tabular text-[10px] text-on-surface z-10 shrink-0">1</div>
+<div>
+<div class="font-label-caps text-[10px] text-primary">Data Ingestion</div>
+<div class="font-body-sm text-[12px] text-on-surface-variant mt-1">Processed 10-K, Q4 Transcript, 50+ analyst notes.</div>
+</div>
+</div>
+<div class="flex gap-4 mb-6 relative">
+<div class="w-6 h-6 rounded-full bg-[#1A2332] border border-[#1F2937] flex items-center justify-center font-data-tabular text-[10px] text-on-surface z-10 shrink-0">2</div>
+<div>
+<div class="font-label-caps text-[10px] text-primary">TAM Projection</div>
+<div class="font-body-sm text-[12px] text-on-surface-variant mt-1">Revised Data Center TAM upward by 15% to $400B by 2027.</div>
+</div>
+</div>
+<div class="flex gap-4 mb-6 relative">
+<div class="w-6 h-6 rounded-full bg-primary/20 border border-primary flex items-center justify-center font-data-tabular text-[10px] text-primary z-10 shrink-0">3</div>
+<div>
+<div class="font-label-caps text-[10px] text-primary animate-pulse">Competitor Analysis</div>
+<div class="font-body-sm text-[12px] text-on-surface-variant mt-1">Evaluating AMD MI300X market penetration vs Hopper architecture.</div>
+</div>
+</div>
+<div class="flex gap-4 relative opacity-50">
+<div class="w-6 h-6 rounded-full bg-[#10131A] border border-[#1F2937] flex items-center justify-center font-data-tabular text-[10px] text-outline-variant z-10 shrink-0">4</div>
+<div>
+<div class="font-label-caps text-[10px] text-outline-variant">Final Valuation Model</div>
+<div class="font-body-sm text-[12px] text-on-surface-variant mt-1">Awaiting Step 3 completion...</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Live AI Activity Stream (Terminal) -->
+<div class="bg-[#050816] border border-[#1F2937] rounded-lg p-3 h-[250px] flex flex-col font-data-tabular text-[11px] overflow-hidden relative shadow-[inset_0_0_15px_rgba(0,0,0,0.8)]">
+<div class="absolute top-0 left-0 w-full h-8 bg-gradient-to-b from-[#050816] to-transparent z-10"></div>
+<div class="absolute bottom-0 left-0 w-full h-8 bg-gradient-to-t from-[#050816] to-transparent z-10"></div>
+<div class="flex flex-col gap-1 justify-end h-full text-outline-variant">
+<!-- Simulated scrolling logs -->
+<div class="opacity-40">[14:02:11] SYSTEM: Connecting to SEC EDGAR database... OK</div>
+<div class="opacity-50">[14:02:12] AGENT_RES: Fetching filing CIK:0001045810...</div>
+<div class="opacity-60">[14:02:15] AGENT_VAL: Updating discount rate assumptions.</div>
+<div class="opacity-70">[14:02:18] ALERT: New insider trade detected (Director, SELL, 10k shares).</div>
+<div class="opacity-80">[14:02:19] AGENT_SENT: Analyzing insider trade impact... MINIMAL.</div>
+<div class="text-[#4ade80] opacity-90">[14:02:22] SYSTEM: Model convergence reached. Confidence metric updated.</div>
+<div class="text-primary font-bold">[14:02:24] AGENT_CORE: &gt; Polling data stream for macro events...</div>
+<span class="w-2 h-4 bg-primary inline-block animate-pulse mt-1"></span>
+</div>
+</div>
+</div>
+</main>
+<script src="../frontend/integration.js"></script>
+</body></html>

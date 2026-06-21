@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Enterprise Risk Center - AlphaMind Terminal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#df7412",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "error": "#ffb4ab",
+                        "surface-container": "#1d2027",
+                        "background": "#10131a",
+                        "outline": "#8c909f",
+                        "surface-container-low": "#191b23",
+                        "surface-container-lowest": "#0b0e15",
+                        "secondary-fixed-dim": "#b9c8de",
+                        "surface": "#10131a",
+                        "secondary-container": "#39485a",
+                        "on-secondary-fixed": "#0d1c2d",
+                        "on-secondary-container": "#a7b6cc",
+                        "on-secondary-fixed-variant": "#39485a",
+                        "tertiary-fixed": "#ffdcc6",
+                        "on-error-container": "#ffdad6",
+                        "inverse-on-surface": "#2e3038",
+                        "primary-fixed": "#d8e2ff",
+                        "surface-variant": "#32353c",
+                        "primary-container": "#4d8eff",
+                        "surface-bright": "#363941",
+                        "primary": "#adc6ff",
+                        "inverse-surface": "#e1e2ec",
+                        "on-surface-variant": "#c2c6d6",
+                        "outline-variant": "#424754",
+                        "on-tertiary": "#502400",
+                        "on-background": "#e1e2ec",
+                        "primary-fixed-dim": "#adc6ff",
+                        "surface-dim": "#10131a",
+                        "on-primary-fixed-variant": "#004395",
+                        "on-primary-fixed": "#001a42",
+                        "surface-tint": "#adc6ff",
+                        "surface-container-high": "#272a31",
+                        "secondary": "#b9c8de",
+                        "on-secondary": "#233143",
+                        "on-tertiary-container": "#461f00",
+                        "tertiary": "#ffb786",
+                        "on-error": "#690005",
+                        "surface-container-highest": "#32353c",
+                        "inverse-primary": "#005ac2",
+                        "secondary-fixed": "#d4e4fa",
+                        "on-tertiary-fixed": "#311400",
+                        "error-container": "#93000a",
+                        "on-surface": "#e1e2ec",
+                        "on-primary-container": "#00285d",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "on-primary": "#002e6a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "12px",
+                        "container-padding": "1.5rem",
+                        "stack-gap-md": "16px",
+                        "cell-padding-v": "8px",
+                        "unit": "4px",
+                        "stack-gap-sm": "4px",
+                        "cell-padding-h": "12px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["JetBrains Mono"],
+                        "body-sm": ["Geist"],
+                        "headline-sm": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "body-md": ["Geist"],
+                        "data-tabular": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["11px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-sm": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-sm": ["16px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "display-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "data-tabular": ["13px", { "lineHeight": "1", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-background'); }
+        .pane-layer { background-color: theme('colors.surface-container-lowest'); border: 1px solid theme('colors.outline-variant'); }
+        .ai-focus { position: relative; }
+        .ai-focus::before {
+            content: ''; position: absolute; inset: 0; pointer-events: none;
+            border: 2px solid rgba(173, 198, 255, 0.2); /* primary with 20% opacity */
+            box-shadow: inset 0 0 10px rgba(173, 198, 255, 0.1);
+        }
+        .data-grid th { font-family: theme('fontFamily.label-caps'); font-size: theme('fontSize.label-caps')[0]; letter-spacing: theme('fontSize.label-caps')[1].letterSpacing; font-weight: theme('fontSize.label-caps')[1].fontWeight; text-transform: uppercase; color: theme('colors.on-surface-variant'); text-align: left; padding: theme('spacing.cell-padding-v') theme('spacing.cell-padding-h'); border-bottom: 1px solid theme('colors.outline-variant'); }
+        .data-grid td { font-family: theme('fontFamily.data-tabular'); font-size: theme('fontSize.data-tabular')[0]; padding: theme('spacing.cell-padding-v') theme('spacing.cell-padding-h'); border-bottom: 1px solid theme('colors.surface-variant'); }
+        .data-grid tr:hover td { background-color: theme('colors.surface-container-high'); }
+        
+        /* Custom scrollbar for terminal feel */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: theme('colors.surface'); }
+        ::-webkit-scrollbar-thumb { background: theme('colors.outline-variant'); border-radius: theme('borderRadius.full'); }
+        ::-webkit-scrollbar-thumb:hover { background: theme('colors.outline'); }
+    </style>
+</head>
+<body class="h-screen w-screen overflow-hidden flex flex-col font-body-sm text-body-sm">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-gutter h-12 bg-surface border-b border-outline-variant transition-colors duration-150">
+<div class="flex items-center gap-4 h-full">
+<span class="font-headline-md text-headline-md font-bold text-primary tracking-tight">AlphaMind AI</span>
+<div class="h-full flex items-center border-l border-outline-variant pl-4 ml-2 gap-4">
+<a class="h-full flex items-center text-on-surface-variant hover:bg-surface-container-highest px-3 transition-colors duration-150 font-body-md text-body-md" href="#">Portfolio</a>
+<a class="h-full flex items-center text-on-surface-variant hover:bg-surface-container-highest px-3 transition-colors duration-150 font-body-md text-body-md" href="#">Watchlist</a>
+<a class="h-full flex items-center text-on-surface-variant hover:bg-surface-container-highest px-3 transition-colors duration-150 font-body-md text-body-md" href="#">Market</a>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="text-on-surface-variant hover:text-primary transition-colors duration-150 p-1 flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors duration-150 p-1 flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant ml-2">
+<img alt="Analyst Profile" class="w-full h-full object-cover" data-alt="A highly detailed close-up portrait of a professional financial analyst in a modern, dark-themed office environment. The lighting is cool and moody, reflecting off glass surfaces, conveying a high-tech, serious, and intelligent atmosphere. The aesthetic matches a high-end corporate terminal interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmBNby2iBOqyH0py_9ZdyY_6wZsL9Bc8ycTSh0PCkQkC6zm24RnliVY59448hLM4jrY1U3NpIXqWFeyouBBpBMwKLq-593t5nGRlTrTZu5DLvOhx0BawaLb0u7BUPtt810zno3fa89NxOiz_4y2t2FmHt7AqJh77H9WoNnClD12Tizo6NmBVDHlWG1hY15wgd9OM-SeOTbT_orBLhbcwBT7t4f-mZS0V8XqPVqTUqc-1lLfQ6__ZPaltpKhw3AdPUtgishTBwHNSmU"/>
+</div>
+</div>
+</header>
+<div class="flex flex-1 mt-12 h-[calc(100vh-3rem)]">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-12 bottom-0 z-40 flex flex-col py-4 bg-surface-container border-r border-outline-variant h-full w-16 hover:w-64 transition-all duration-300 ease-in-out group overflow-hidden">
+<div class="flex flex-col gap-1 mt-4 px-2">
+<a class="flex items-center p-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200" href="#" title="Dashboard">
+<span class="material-symbols-outlined shrink-0" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+<span class="ml-4 font-label-caps text-label-caps whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200">Dashboard</span>
+</a>
+<a class="flex items-center p-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200" href="#" title="Terminal">
+<span class="material-symbols-outlined shrink-0" style="font-variation-settings: 'FILL' 0;">terminal</span>
+<span class="ml-4 font-label-caps text-label-caps whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200">Terminal</span>
+</a>
+<a class="flex items-center p-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200" href="#" title="Portfolio">
+<span class="material-symbols-outlined shrink-0" style="font-variation-settings: 'FILL' 0;">insights</span>
+<span class="ml-4 font-label-caps text-label-caps whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200">Portfolio</span>
+</a>
+<a class="flex items-center p-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200" href="#" title="Companies">
+<span class="material-symbols-outlined shrink-0" style="font-variation-settings: 'FILL' 0;">business</span>
+<span class="ml-4 font-label-caps text-label-caps whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200">Companies</span>
+</a>
+<a class="flex items-center p-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200" href="#" title="Agents">
+<span class="material-symbols-outlined shrink-0" style="font-variation-settings: 'FILL' 0;">memory</span>
+<span class="ml-4 font-label-caps text-label-caps whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200">Agents</span>
+</a>
+<a class="flex items-center p-2 rounded-DEFAULT bg-primary-container text-on-primary-container border-l-2 border-primary transition-colors duration-200" href="#" title="Risk">
+<span class="material-symbols-outlined shrink-0" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="ml-4 font-label-caps text-label-caps whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200">Risk</span>
+</a>
+<a class="flex items-center p-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200" href="#" title="Reports">
+<span class="material-symbols-outlined shrink-0" style="font-variation-settings: 'FILL' 0;">description</span>
+<span class="ml-4 font-label-caps text-label-caps whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200">Reports</span>
+</a>
+</div>
+<div class="mt-auto flex flex-col gap-1 mb-4 px-2">
+<a class="flex items-center p-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200" href="#" title="Support">
+<span class="material-symbols-outlined shrink-0" style="font-variation-settings: 'FILL' 0;">help</span>
+<span class="ml-4 font-label-caps text-label-caps whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200">Support</span>
+</a>
+<a class="flex items-center p-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200" href="#" title="Account">
+<span class="material-symbols-outlined shrink-0" style="font-variation-settings: 'FILL' 0;">person</span>
+<span class="ml-4 font-label-caps text-label-caps whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200">Account</span>
+</a>
+</div>
+</nav>
+<!-- Main Canvas -->
+<main class="ml-16 flex-1 h-full overflow-y-auto p-gutter bg-background flex flex-col gap-gutter">
+<header class="flex justify-between items-end pb-2 border-b border-outline-variant">
+<div>
+<h1 class="font-display-lg text-display-lg font-semibold text-on-surface">Enterprise Risk Center</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Real-time aggregate risk exposure and scenario modeling.</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container border border-outline-variant rounded-DEFAULT font-label-caps text-label-caps text-on-surface hover:bg-surface-container-high transition-colors">EXPORT REPORT</button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-DEFAULT font-label-caps text-label-caps font-bold hover:bg-primary-container transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">refresh</span> RUN FULL SIMULATION
+                    </button>
+</div>
+</header>
+<!-- Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter flex-1 min-h-0">
+<!-- Left Column (4 cols): Heatmap & Sensitivity -->
+<div class="col-span-4 flex flex-col gap-gutter h-full">
+<!-- Risk Heatmap -->
+<div class="pane-layer flex flex-col h-1/2 p-4">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Exposure Matrix</h2>
+<span class="font-label-caps text-label-caps text-on-surface-variant">UPDATED 2M AGO</span>
+</div>
+<div class="flex-1 relative border-l border-b border-outline-variant ml-6 mb-6 mt-2">
+<!-- Y-Axis Label -->
+<div class="absolute -left-6 top-1/2 -translate-y-1/2 -rotate-90 font-label-caps text-label-caps text-on-surface-variant tracking-wider">PROBABILITY</div>
+<!-- X-Axis Label -->
+<div class="absolute -bottom-6 left-1/2 -translate-x-1/2 font-label-caps text-label-caps text-on-surface-variant tracking-wider">SEVERITY / IMPACT</div>
+<!-- Grid Lines -->
+<div class="absolute inset-0 grid grid-cols-3 grid-rows-3 opacity-20 pointer-events-none">
+<div class="border-r border-b border-outline"></div>
+<div class="border-r border-b border-outline"></div>
+<div class="border-b border-outline"></div>
+<div class="border-r border-b border-outline"></div>
+<div class="border-r border-b border-outline"></div>
+<div class="border-b border-outline"></div>
+<div class="border-r border-outline"></div>
+<div class="border-r border-outline"></div>
+<div></div>
+</div>
+<!-- Data Points (Stylized) -->
+<div class="absolute top-[15%] right-[10%] w-3 h-3 rounded-full bg-[#EF4444] shadow-[0_0_8px_#EF4444] cursor-pointer group">
+<div class="absolute hidden group-hover:block bottom-full mb-2 left-1/2 -translate-x-1/2 bg-surface border border-outline-variant px-2 py-1 font-label-caps text-[10px] text-on-surface whitespace-nowrap z-10">Geopolitical: Twn Strait</div>
+</div>
+<div class="absolute top-[30%] right-[40%] w-3 h-3 rounded-full bg-[#F59E0B] shadow-[0_0_8px_#F59E0B] cursor-pointer group">
+<div class="absolute hidden group-hover:block bottom-full mb-2 left-1/2 -translate-x-1/2 bg-surface border border-outline-variant px-2 py-1 font-label-caps text-[10px] text-on-surface whitespace-nowrap z-10">Macro: Rate Hike +50bps</div>
+</div>
+<div class="absolute top-[60%] left-[20%] w-3 h-3 rounded-full bg-primary shadow-[0_0_8px_#adc6ff] cursor-pointer group">
+<div class="absolute hidden group-hover:block bottom-full mb-2 left-1/2 -translate-x-1/2 bg-surface border border-outline-variant px-2 py-1 font-label-caps text-[10px] text-on-surface whitespace-nowrap z-10">Liquidity: Tier 3 Assets</div>
+</div>
+<div class="absolute top-[80%] right-[70%] w-3 h-3 rounded-full bg-primary shadow-[0_0_8px_#adc6ff] cursor-pointer group">
+<div class="absolute hidden group-hover:block bottom-full mb-2 left-1/2 -translate-x-1/2 bg-surface border border-outline-variant px-2 py-1 font-label-caps text-[10px] text-on-surface whitespace-nowrap z-10">Operational: Server Downtime</div>
+</div>
+</div>
+</div>
+<!-- Sensitivity Analysis -->
+<div class="pane-layer flex flex-col h-1/2 p-4 overflow-hidden">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Factor Sensitivity</h2>
+<button class="text-primary hover:text-primary-container"><span class="material-symbols-outlined text-[18px]">more_horiz</span></button>
+</div>
+<div class="overflow-y-auto pr-2">
+<table class="w-full data-grid">
+<thead>
+<tr>
+<th>Asset Class</th>
+<th>Beta</th>
+<th>Sharpe</th>
+<th>VaR (99%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="font-medium text-on-surface">Equities (US)</td>
+<td class="text-right">1.12</td>
+<td class="text-right text-[#10B981]">1.45</td>
+<td class="text-right text-[#EF4444]">-4.2%</td>
+</tr>
+<tr>
+<td class="font-medium text-on-surface">Equities (EM)</td>
+<td class="text-right">1.35</td>
+<td class="text-right">0.85</td>
+<td class="text-right text-[#EF4444]">-6.8%</td>
+</tr>
+<tr>
+<td class="font-medium text-on-surface">Fixed Inc (IG)</td>
+<td class="text-right">0.45</td>
+<td class="text-right text-[#10B981]">2.10</td>
+<td class="text-right text-[#F59E0B]">-1.2%</td>
+</tr>
+<tr>
+<td class="font-medium text-on-surface">Commodities</td>
+<td class="text-right text-[#F59E0B]">-0.20</td>
+<td class="text-right">0.65</td>
+<td class="text-right text-[#EF4444]">-5.5%</td>
+</tr>
+<tr>
+<td class="font-medium text-on-surface">Crypto Assets</td>
+<td class="text-right text-[#EF4444]">3.40</td>
+<td class="text-right">1.10</td>
+<td class="text-right text-[#EF4444]">-15.4%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Center Column (5 cols): Stress Testing & Radar -->
+<div class="col-span-5 flex flex-col gap-gutter h-full">
+<!-- Stress Testing Results -->
+<div class="pane-layer flex flex-col flex-1 p-4 ai-focus">
+<!-- AI Processing Header -->
+<div class="absolute top-0 left-0 right-0 h-1 overflow-hidden rounded-t-DEFAULT">
+<div class="w-1/3 h-full bg-primary/50 animate-[slide_2s_ease-in-out_infinite]"></div>
+</div>
+<div class="flex justify-between items-center mb-6">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Black Swan Stress Models</h2>
+</div>
+<span class="font-label-caps text-label-caps text-primary border border-primary px-2 py-0.5 rounded">AI ANALYZING</span>
+</div>
+<div class="flex flex-col gap-4 overflow-y-auto pr-2">
+<!-- Scenario 1 -->
+<div class="p-3 bg-surface border border-outline-variant rounded-DEFAULT hover:border-outline transition-colors">
+<div class="flex justify-between items-baseline mb-2">
+<h3 class="font-headline-md text-headline-md text-on-surface">2008 GFC Repeat</h3>
+<span class="font-data-tabular text-[16px] text-[#EF4444]">-18.4% PnL</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full mb-3 overflow-hidden">
+<div class="bg-[#EF4444] h-full" style="width: 85%"></div>
+</div>
+<p class="text-on-surface-variant mb-2">Severe liquidity dry-up across credit markets. Heavy exposure in CLO tranches flagged.</p>
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant font-label-caps text-[10px] rounded border border-outline-variant">PROB: LOW</span>
+<span class="px-2 py-1 bg-surface-container text-[#EF4444] font-label-caps text-[10px] rounded border border-[#EF4444]/30">IMPACT: CRITICAL</span>
+</div>
+</div>
+<!-- Scenario 2 -->
+<div class="p-3 bg-surface border border-outline-variant rounded-DEFAULT hover:border-outline transition-colors">
+<div class="flex justify-between items-baseline mb-2">
+<h3 class="font-headline-md text-headline-md text-on-surface">Tech Sector Correction</h3>
+<span class="font-data-tabular text-[16px] text-[#F59E0B]">-8.2% PnL</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full mb-3 overflow-hidden">
+<div class="bg-[#F59E0B] h-full" style="width: 45%"></div>
+</div>
+<p class="text-on-surface-variant mb-2">Nasdaq drops 30% over 3 months. Alpha generation models show resilience through short bias.</p>
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant font-label-caps text-[10px] rounded border border-outline-variant">PROB: HIGH</span>
+<span class="px-2 py-1 bg-surface-container text-[#F59E0B] font-label-caps text-[10px] rounded border border-[#F59E0B]/30">IMPACT: MODERATE</span>
+</div>
+</div>
+<!-- Scenario 3 -->
+<div class="p-3 bg-surface border border-outline-variant rounded-DEFAULT hover:border-outline transition-colors">
+<div class="flex justify-between items-baseline mb-2">
+<h3 class="font-headline-md text-headline-md text-on-surface">Stagflation Shock</h3>
+<span class="font-data-tabular text-[16px] text-[#EF4444]">-12.1% PnL</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full mb-3 overflow-hidden">
+<div class="bg-[#EF4444] h-full" style="width: 65%"></div>
+</div>
+<p class="text-on-surface-variant mb-2">Inflation re-accelerates &gt;6%, yields spike. Duration risk in fixed income portfolio unhedged.</p>
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant font-label-caps text-[10px] rounded border border-outline-variant">PROB: MED</span>
+<span class="px-2 py-1 bg-surface-container text-[#EF4444] font-label-caps text-[10px] rounded border border-[#EF4444]/30">IMPACT: HIGH</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column (3 cols): Alert Log & Actions -->
+<div class="col-span-3 flex flex-col gap-gutter h-full">
+<!-- Alert Log -->
+<div class="pane-layer flex flex-col flex-1 p-0 overflow-hidden">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-[#F59E0B]">warning</span>
+                                System Alerts
+                            </h2>
+<span class="bg-[#EF4444] text-white font-label-caps text-[10px] px-1.5 py-0.5 rounded">3 NEW</span>
+</div>
+<div class="flex-1 overflow-y-auto bg-background">
+<!-- Alert Item -->
+<div class="p-3 border-b border-outline-variant hover:bg-surface-container-low transition-colors cursor-pointer border-l-2 border-l-[#EF4444]">
+<div class="flex justify-between items-start mb-1">
+<span class="font-label-caps text-[10px] text-[#EF4444]">LIMIT BREACH</span>
+<span class="font-data-tabular text-[11px] text-on-surface-variant">10:42:05Z</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-tight mb-2">Concentration limit exceeded on TSLA &gt; 5.0% NAV.</p>
+<div class="flex justify-end">
+<button class="font-label-caps text-[10px] text-primary hover:text-primary-container border border-primary px-2 py-1 rounded">REVIEW AI HEDGE</button>
+</div>
+</div>
+<!-- Alert Item -->
+<div class="p-3 border-b border-outline-variant hover:bg-surface-container-low transition-colors cursor-pointer border-l-2 border-l-[#F59E0B]">
+<div class="flex justify-between items-start mb-1">
+<span class="font-label-caps text-[10px] text-[#F59E0B]">VAR WARNING</span>
+<span class="font-data-tabular text-[11px] text-on-surface-variant">09:15:22Z</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-tight mb-2">Portfolio VaR (99%) increased by 15% WoW due to VIX spike.</p>
+<div class="flex justify-end">
+<button class="font-label-caps text-[10px] text-on-surface-variant hover:text-on-surface border border-outline-variant px-2 py-1 rounded">DISMISS</button>
+</div>
+</div>
+<!-- Alert Item -->
+<div class="p-3 border-b border-outline-variant hover:bg-surface-container-low transition-colors cursor-pointer border-l-2 border-l-primary">
+<div class="flex justify-between items-start mb-1">
+<span class="font-label-caps text-[10px] text-primary">AGENT SIGNAL</span>
+<span class="font-data-tabular text-[11px] text-on-surface-variant">08:05:10Z</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-tight mb-2">NLP Agent detected negative sentiment shift in European Bank sector.</p>
+<div class="flex justify-end">
+<button class="font-label-caps text-[10px] text-primary hover:text-primary-container border border-primary px-2 py-1 rounded">VIEW REASONING</button>
+</div>
+</div>
+<!-- Alert Item (Read) -->
+<div class="p-3 border-b border-outline-variant opacity-60 hover:opacity-100 transition-opacity cursor-pointer border-l-2 border-l-outline">
+<div class="flex justify-between items-start mb-1">
+<span class="font-label-caps text-[10px] text-on-surface-variant">INFO</span>
+<span class="font-data-tabular text-[11px] text-on-surface-variant">YESTERDAY</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface leading-tight">Overnight batch processing completed. Risk models recalibrated.</p>
+</div>
+</div>
+</div>
+<!-- Quick Actions -->
+<div class="pane-layer p-4 mt-auto">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-3 uppercase tracking-widest">Immediate Actions</h3>
+<div class="flex flex-col gap-2">
+<button class="w-full py-2 bg-[#EF4444]/10 text-[#EF4444] border border-[#EF4444]/30 hover:bg-[#EF4444]/20 rounded-DEFAULT font-label-caps text-label-caps transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[16px]">emergency</span> EXECUTE MACRO HEDGE
+                            </button>
+<button class="w-full py-2 bg-surface hover:bg-surface-container-high text-on-surface border border-outline-variant rounded-DEFAULT font-label-caps text-label-caps transition-colors">
+                                HALT ALGO TRADING
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<style>
+        @keyframes slide {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(300%); }
+        }
+    </style>
+<script src="../frontend/integration.js"></script>
+</body></html>

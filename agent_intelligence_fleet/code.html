@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Agent Command Center - AlphaMind Terminal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#df7412",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "error": "#ffb4ab",
+                        "surface-container": "#1d2027",
+                        "background": "#10131a",
+                        "outline": "#8c909f",
+                        "surface-container-low": "#191b23",
+                        "surface-container-lowest": "#0b0e15",
+                        "secondary-fixed-dim": "#b9c8de",
+                        "surface": "#10131a",
+                        "secondary-container": "#39485a",
+                        "on-secondary-fixed": "#0d1c2d",
+                        "on-secondary-container": "#a7b6cc",
+                        "on-secondary-fixed-variant": "#39485a",
+                        "tertiary-fixed": "#ffdcc6",
+                        "on-error-container": "#ffdad6",
+                        "inverse-on-surface": "#2e3038",
+                        "primary-fixed": "#d8e2ff",
+                        "surface-variant": "#32353c",
+                        "primary-container": "#4d8eff",
+                        "surface-bright": "#363941",
+                        "primary": "#adc6ff",
+                        "inverse-surface": "#e1e2ec",
+                        "on-surface-variant": "#c2c6d6",
+                        "outline-variant": "#424754",
+                        "on-tertiary": "#502400",
+                        "on-background": "#e1e2ec",
+                        "primary-fixed-dim": "#adc6ff",
+                        "surface-dim": "#10131a",
+                        "on-primary-fixed-variant": "#004395",
+                        "on-primary-fixed": "#001a42",
+                        "surface-tint": "#adc6ff",
+                        "surface-container-high": "#272a31",
+                        "secondary": "#b9c8de",
+                        "on-secondary": "#233143",
+                        "on-tertiary-container": "#461f00",
+                        "tertiary": "#ffb786",
+                        "on-error": "#690005",
+                        "surface-container-highest": "#32353c",
+                        "inverse-primary": "#005ac2",
+                        "secondary-fixed": "#d4e4fa",
+                        "on-tertiary-fixed": "#311400",
+                        "error-container": "#93000a",
+                        "on-surface": "#e1e2ec",
+                        "on-primary-container": "#00285d",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "on-primary": "#002e6a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "12px",
+                        "container-padding": "1.5rem",
+                        "stack-gap-md": "16px",
+                        "cell-padding-v": "8px",
+                        "unit": "4px",
+                        "stack-gap-sm": "4px",
+                        "cell-padding-h": "12px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["JetBrains Mono"],
+                        "body-sm": ["Geist"],
+                        "headline-sm": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "body-md": ["Geist"],
+                        "data-tabular": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["11px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-sm": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-sm": ["16px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "display-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "data-tabular": ["13px", { "lineHeight": "1", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #050816; color: #e1e2ec; overflow-x: hidden; }
+        .pane-bg { background-color: #0B1220; }
+        .pane-border { border-color: #1F2937; }
+        
+        /* Agent Pulse Animation */
+        @keyframes pulse-agent {
+            0%, 100% { opacity: 1; box-shadow: 0 0 4px #adc6ff; }
+            50% { opacity: 0.5; box-shadow: 0 0 0px transparent; }
+        }
+        .agent-live-pip { animation: pulse-agent 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        
+        /* Terminal Stream Animation */
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+        .terminal-scan {
+            position: absolute; top: 0; left: 0; right: 0; height: 100%;
+            background: linear-gradient(to bottom, transparent 50%, rgba(173, 198, 255, 0.05) 51%, transparent 100%);
+            background-size: 100% 4px; pointer-events: none; z-index: 10;
+        }
+
+        /* Progress Indeterminate */
+        @keyframes progress-ind {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .progress-bar-ind::after {
+            content: ''; position: absolute; top: 0; left: 0; bottom: 0; width: 50%;
+            background: linear-gradient(90deg, transparent, #adc6ff, transparent);
+            animation: progress-ind 1.5s infinite linear;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface h-screen flex flex-col font-body-md overflow-hidden antialiased">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-gutter h-12 bg-surface border-b border-outline-variant transition-colors duration-150">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold text-primary tracking-tight">AlphaMind AI</span>
+<div class="h-4 w-px bg-outline-variant mx-2"></div>
+<nav class="hidden md:flex gap-6 items-center h-full">
+<a class="font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-highest px-3 h-12 flex items-center transition-colors" href="#">Portfolio</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-highest px-3 h-12 flex items-center transition-colors" href="#">Watchlist</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-highest px-3 h-12 flex items-center transition-colors" href="#">Market</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden">
+<img alt="Analyst Profile" class="w-full h-full object-cover" data-alt="A macro photography shot of a sleek, abstract geometric metal sphere in a dark, moody studio setting, lit by a single stark cool white spotlight, evoking a highly professional and anonymous institutional analyst profile picture aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgKyFoAPi11yRQxrflFZH-v7339jGZoraPzQw0yAxHjKPmHBdpU4NBPbipcZArll4PWEa7TWnIc_hMnblWJZ7AOhj0GOYBoSjtixF0jabF0BNZ6aPImp4_q8SoDpYGrVJV1WhIqGAVdDq42z7xqHbmSH9HkvNUNHeOD5xJX1JgYxsUr2moa-P2g_4tbMvICh5a_y05ulTU2LthBefEEbZerLfLD-I8zNo7V2bRqGbgQ03GaizrCUUnu6VEBqqddBY9PLOyAiQFxyl3"/>
+</div>
+</div>
+</header>
+<div class="flex flex-1 pt-12 h-screen overflow-hidden">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-12 bottom-0 z-40 flex flex-col py-4 w-16 hover:w-64 transition-all duration-300 ease-in-out bg-surface-container border-r border-outline-variant overflow-hidden group">
+<div class="px-4 mb-6 flex items-center gap-4 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+<div class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+<span class="font-headline-sm font-bold">AM</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface">AlphaMind</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant">Institutional AI</div>
+</div>
+</div>
+<div class="flex flex-col gap-1 flex-1 px-2">
+<!-- Navigation Tabs -->
+<a class="flex items-center gap-4 px-2 h-10 rounded text-on-surface-variant hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="dashboard">dashboard</span>
+<span class="font-label-caps text-label-caps whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-2 h-10 rounded text-on-surface-variant hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="terminal">terminal</span>
+<span class="font-label-caps text-label-caps whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Terminal</span>
+</a>
+<a class="flex items-center gap-4 px-2 h-10 rounded text-on-surface-variant hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="insights">insights</span>
+<span class="font-label-caps text-label-caps whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Portfolio</span>
+</a>
+<a class="flex items-center gap-4 px-2 h-10 rounded text-on-surface-variant hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="business">business</span>
+<span class="font-label-caps text-label-caps whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Companies</span>
+</a>
+<!-- Active Nav Item -->
+<a class="flex items-center gap-4 px-2 h-10 rounded bg-primary-container text-on-primary-container border-l-2 border-primary transition-colors relative" href="#">
+<!-- Glow effect for active AI section -->
+<div class="absolute inset-0 border border-primary/20 rounded pointer-events-none shadow-[inset_0_0_8px_rgba(173,198,255,0.2)]"></div>
+<span class="material-symbols-outlined shrink-0" data-icon="memory">memory</span>
+<span class="font-label-caps text-label-caps whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Agents</span>
+</a>
+<a class="flex items-center gap-4 px-2 h-10 rounded text-on-surface-variant hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="security">security</span>
+<span class="font-label-caps text-label-caps whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Risk</span>
+</a>
+<a class="flex items-center gap-4 px-2 h-10 rounded text-on-surface-variant hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="description">description</span>
+<span class="font-label-caps text-label-caps whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Reports</span>
+</a>
+</div>
+<div class="flex flex-col gap-1 px-2 mt-auto border-t border-outline-variant pt-2">
+<a class="flex items-center gap-4 px-2 h-10 rounded text-on-surface-variant hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="help">help</span>
+<span class="font-label-caps text-label-caps whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Support</span>
+</a>
+<a class="flex items-center gap-4 px-2 h-10 rounded text-on-surface-variant hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="person">person</span>
+<span class="font-label-caps text-label-caps whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Account</span>
+</a>
+</div>
+</nav>
+<!-- Main Canvas -->
+<main class="flex-1 ml-16 p-gutter flex gap-gutter overflow-hidden bg-background">
+<!-- Left Column: Agent Fleet Overview -->
+<section class="flex-[2] flex flex-col gap-unit h-full overflow-y-auto pr-2 custom-scrollbar">
+<div class="flex justify-between items-center mb-2 px-1">
+<h1 class="font-headline-sm text-headline-sm text-on-surface">Agent Fleet Command</h1>
+<div class="flex items-center gap-3">
+<span class="font-label-caps text-label-caps text-primary flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary agent-live-pip"></span>
+                            SYSTEM ACTIVE
+                        </span>
+</div>
+</div>
+<!-- Agent Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-unit">
+<!-- Agent Card 1: Research -->
+<div class="pane-bg border pane-border p-3 rounded relative overflow-hidden shadow-[inset_0_0_12px_rgba(173,198,255,0.05)] hover:bg-surface-container-highest transition-colors group cursor-pointer">
+<div class="absolute top-0 left-0 w-full h-[1px] bg-surface-variant overflow-hidden progress-bar-ind"></div>
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">travel_explore</span>
+<span class="font-label-caps text-label-caps text-on-surface">Research Agent Alpha</span>
+</div>
+<span class="font-data-tabular text-data-tabular text-primary text-[11px] bg-primary/10 px-1.5 py-0.5 rounded">RUNNING</span>
+</div>
+<div class="font-data-tabular text-data-tabular text-on-surface-variant mb-2 truncate">
+                            &gt; Parsing Q3 10-Q filing for MSFT...
+                        </div>
+<div class="flex justify-between items-end mt-4">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-outline-variant text-[9px] mb-1">CONFIDENCE</span>
+<span class="font-data-tabular text-data-tabular text-on-surface">94.2%</span>
+</div>
+<div class="w-24 h-1 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[75%]"></div>
+</div>
+</div>
+</div>
+<!-- Agent Card 2: Financial -->
+<div class="pane-bg border pane-border p-3 rounded relative overflow-hidden shadow-[inset_0_0_12px_rgba(173,198,255,0.05)] hover:bg-surface-container-highest transition-colors group cursor-pointer">
+<div class="absolute top-0 left-0 w-full h-[1px] bg-surface-variant overflow-hidden progress-bar-ind" style="animation-delay: 0.2s"></div>
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[18px]">account_balance</span>
+<span class="font-label-caps text-label-caps text-on-surface">Financial Quant</span>
+</div>
+<span class="font-data-tabular text-data-tabular text-tertiary text-[11px] bg-tertiary/10 px-1.5 py-0.5 rounded">RUNNING</span>
+</div>
+<div class="font-data-tabular text-data-tabular text-on-surface-variant mb-2 truncate">
+                            &gt; Modeling DCF scenarios (Base/Bull/Bear)...
+                        </div>
+<div class="flex justify-between items-end mt-4">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-outline-variant text-[9px] mb-1">CONFIDENCE</span>
+<span class="font-data-tabular text-data-tabular text-on-surface">88.5%</span>
+</div>
+<div class="w-24 h-1 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[45%]"></div>
+</div>
+</div>
+</div>
+<!-- Add more agent cards following similar structure to reach ~10 -->
+</div>
+</section>
+<!-- Right Column: Terminal Stream & Resources -->
+<section class="flex-1 flex flex-col gap-unit h-full">
+<!-- Reasoning Stream Pane -->
+<div class="flex-[2] pane-bg border pane-border rounded flex flex-col overflow-hidden relative">
+<!-- Scanline effect -->
+<div class="terminal-scan"></div>
+<div class="h-8 border-b pane-border bg-surface-container-lowest flex items-center px-3 justify-between z-20">
+<span class="font-label-caps text-label-caps text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]">code</span>
+                            LIVE REASONING STREAM
+                        </span>
+<div class="flex gap-1">
+<div class="w-2 h-2 rounded-full bg-surface-variant"></div>
+<div class="w-2 h-2 rounded-full bg-surface-variant"></div>
+<div class="w-2 h-2 rounded-full bg-surface-variant"></div>
+</div>
+</div>
+<div class="flex-1 p-3 overflow-y-auto font-data-tabular text-[12px] leading-relaxed text-on-surface-variant z-20 custom-scrollbar">
+<div class="text-primary mb-1">[SYS] Initiating multi-agent consensus protocol...</div>
+<div class="mb-1"><span class="text-tertiary">[Agent:Risk]</span> Detected anomaly in supply chain vendor concentration (Pg. 42).</div>
+<div class="mb-1 text-on-surface-variant opacity-50">   &gt; Extracting text block...</div>
+<div class="mb-1 text-on-surface-variant opacity-50">   &gt; Cross-referencing tier-1 suppliers...</div>
+<div class="mb-1"><span class="text-primary">[Agent:Research]</span> Vendor cross-reference complete. 30% exposure to restricted region.</div>
+<div class="mb-1 text-error">[Agent:Judge] Flagging for portfolio manager review. Severity: High.</div>
+<div class="mt-4 text-primary animate-pulse">_</div>
+</div>
+</div>
+<!-- Resource Allocation Pane -->
+<div class="flex-1 pane-bg border pane-border rounded flex flex-col overflow-hidden">
+<div class="h-8 border-b pane-border bg-surface-container-lowest flex items-center px-3">
+<span class="font-label-caps text-label-caps text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]">memory</span>
+                            COMPUTE ALLOCATION
+                        </span>
+</div>
+<div class="p-3 flex flex-col gap-3 overflow-y-auto">
+<!-- Resource Item -->
+<div>
+<div class="flex justify-between text-[10px] font-label-caps text-on-surface mb-1">
+<span>LLM API QUOTA (GPT-4)</span>
+<span class="text-primary">78%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[78%]"></div>
+</div>
+</div>
+<!-- Resource Item -->
+<div>
+<div class="flex justify-between text-[10px] font-label-caps text-on-surface mb-1">
+<span>VECTOR DB I/O</span>
+<span class="text-tertiary">42%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[42%]"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<script src="../frontend/integration.js"></script>
+</body></html>
